@@ -1,0 +1,12 @@
+node_modules/
+data/
+config/agent.json
+config/persona.json
+config/model.json
+*.log
+*.png
+*.mp4
+*.wav
+*.mp3
+__pycache__/
+.env

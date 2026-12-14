@@ -1,0 +1,11 @@
+{
+  "_comment": "复制成 agent.json 再改。这是「我是谁 + 文件放哪」，不是人格。",
+  "meUid": "YOUR_UID",
+  "meNick": "YOUR_NICKNAME",
+  "cdpEndpoint": "http://127.0.0.1:9222",
+  "dmPort": 8765,
+  "outDir": "data",
+  "statePath": "data/state.json",
+  "ledgerPath": "data/reply_ledger.json",
+  "shotDir": "data"
+}

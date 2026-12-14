@@ -1,0 +1,24 @@
+{
+  "_comment": "模型配置。这套脚本本身不调 LLM —— 是由「驱动它的 Agent」读这份配置决定用哪个模型。",
+
+  "planner": {
+    "_comment": "负责决策、写文案、回评论的那一层",
+    "provider": "any",
+    "model": "YOUR_MODEL",
+    "reasoningEffort": "medium",
+    "note": "换模型只改这里，脚本和人格都不用动"
+  },
+
+  "cheap": {
+    "_comment": "批量小活（分类、去重、摘要）可以用便宜的",
+    "provider": "any",
+    "model": "YOUR_CHEAP_MODEL",
+    "reasoningEffort": "low"
+  },
+
+  "local": {
+    "_comment": "语音识别、TTS 这类跑在本机的，不花钱",
+    "asr": "faster-whisper 或 whisper.cpp（见 scripts/asr.py）",
+    "tts": "edge-tts（见 scripts/ 里的用法）"
+  }
+}

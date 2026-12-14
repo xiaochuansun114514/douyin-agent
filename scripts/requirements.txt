@@ -1,0 +1,5 @@
+# 依赖（Python 侧）
+# pip install -r requirements.txt
+edge-tts>=6.1.0
+faster-whisper>=1.0.0
+aiohttp>=3.9.0

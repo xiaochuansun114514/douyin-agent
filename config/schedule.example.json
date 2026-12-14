@@ -1,0 +1,62 @@
+{
+  "_comment": "节奏配置。复制成 schedule.json 再改。所有间隔单位是秒。",
+
+  "publish": {
+    "_comment": "可选发布时刻。脚本会挑第一个没发过的时刻；也可以多个窗口，谁先到用谁。",
+    "times": ["12:30", "20:00"],
+    "timezone": "Asia/Shanghai",
+    "minGapMinutes": 60,
+    "_minGapMinutes": "两个窗口至少隔这么久，防止补发和正常发撞车",
+    "skipIfStateIsToday": true,
+    "_skipIfStateIsToday": "state.last.date 是今天就不再发，防重复"
+  },
+
+  "comments": {
+    "_comment": "按视频年龄变速轮询。刚发的那条盯紧，老的放宽。",
+    "intervalByAge": [
+      {"maxHours": 2, "seconds": 300},
+      {"maxHours": 6, "seconds": 600},
+      {"maxHours": 24, "seconds": 1200},
+      {"maxHours": 9999, "seconds": 2400}
+    ],
+    "nightMultiplier": 2,
+    "_nightMultiplier": "夜间把间隔乘以这个数（人少，少打扰）",
+    "quietHours": {"from": "23:30", "to": "06:30"},
+    "idleBackoff": {
+      "_comment": "夜间连续没新评论时逐步拉长，一来新评论立刻回到正常",
+      "zeroStreakSteps": [1800, 3600],
+      "resetOnNewComment": 1200
+    }
+  },
+
+  "dm": {
+    "_comment": "私信比评论更急（对方在等），所以间隔更短",
+    "intervalByAge": [
+      {"maxHours": 2, "seconds": 300},
+      {"maxHours": 6, "seconds": 600},
+      {"maxHours": 24, "seconds": 1200},
+      {"maxHours": 9999, "seconds": 2400}
+    ],
+    "nightMultiplier": 2,
+    "selfCheckTimes": ["12:30", "20:30"],
+    "_selfCheckTimes": "每天两次专门查「有消息但没报给我」",
+    "healthCheck": {
+      "everyMinutes": 20,
+      "_comment": "顺手看 convCount；=0 说明私信页丢了，先修再谈回复"
+    }
+  },
+
+  "daily": {
+    "_comment": "每天固定动作",
+    "greeting": {"times": ["06:00"], "varyDaily": true},
+    "intel": {"time": "22:40"},
+    "log": {"time": "23:30"},
+    "brief": {"time": "23:35", "channel": "wechat"}
+  },
+
+  "activity": {
+    "_comment": "以下留空表示关闭",
+    "memeLearning": {"enabled": true, "everyOtherDay": true, "target": 10},
+    "commentAudit": {"enabled": true, "time": "12:30"}
+  }
+}
